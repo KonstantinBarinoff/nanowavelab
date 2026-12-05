@@ -523,11 +523,47 @@
             margin-bottom: 0;
         }
         @media (max-width: 720px) {
-		.hero h1 { font-size: 1.9rem; }
-.nav-links { display: none; }
+			.hero h1 { font-size: 1.9rem; }
+			.nav-links { display: none; }
+		}
+/* Мобильное бургер-меню */
+.burger-btn {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    font-size: 1.35rem;
+    line-height: 1;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
 }
-        }
-    </style>
+
+@media (max-width: 768px) {
+    .burger-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 16px 20px;
+        gap: 14px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+        z-index: 950;
+    }
+    .nav-links.open {
+        display: flex;
+    }
+}
+</style>
 </head>
 <body>
 
@@ -540,6 +576,7 @@
             </svg>
             NanoWaveLab <span class="brand-badge">v1.0.0</span>
         </div>
+		<button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню">&#9776;</button>
         <nav class="nav-links">
             <a href="#features">Возможности</a>
             <a href="#screenshots">Интерфейс</a>
@@ -1041,6 +1078,23 @@ document.getElementById('license-form').addEventListener('submit', async functio
         localStorage.setItem('nwl-theme', isLight ? 'light' : 'dark');
     });
 })();
+</script>
+	
+<script>
+const burgerBtn = document.getElementById('burger-btn');
+const navLinks = document.querySelector('.nav-links');
+if (burgerBtn && navLinks) {
+    burgerBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+        burgerBtn.innerHTML = navLinks.classList.contains('open') ? '&times;' : '&#9776;';
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            burgerBtn.innerHTML = '&#9776;';
+        });
+    });
+}
 </script>
 
 </body>
