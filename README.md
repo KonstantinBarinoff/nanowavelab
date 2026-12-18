@@ -2,8 +2,6 @@
 
 **NanoWaveLab** - отечественный автономный 1D-TCAD симулятор для численного моделирования квантового туннелирования, резонансных спектров пропускания `T(E)` и баллистических вольт-амперных характеристик `I(V)` в полупроводниковых наноструктурах и нанометровых транзисторах (FinFET, GAAFET, high-k).
 
-🌐 **Официальный сайт и документация:** [NanoWaveLab](https://konstantinbarinoff.github.io/nanowavelab/)
-
 📥 **Страница релизов и скачивания для Windows 10/11:** [Releases](https://github.com/KonstantinBarinoff/nanowavelab/releases)
 
 ---
